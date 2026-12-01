@@ -367,3 +367,21 @@ def test_neon_postgresql_url_normalization():
     assert pg_engine.dialect.name == "postgresql"
     pg_engine.dispose()
 
+
+def test_cors_origin_parsing_and_preflight(client: TestClient):
+    from main import _parse_allowed_origins
+
+    parsed = _parse_allowed_origins(' "https://app.example.com/", http://localhost:5173/ ')
+    assert parsed == ["https://app.example.com", "http://localhost:5173"]
+
+    preflight = client.options(
+        "/auth/login",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+    assert preflight.status_code == 200
+    assert preflight.headers.get("access-control-allow-origin") == "http://localhost:5173"
+
+

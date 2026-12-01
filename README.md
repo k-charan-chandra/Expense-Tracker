@@ -99,6 +99,21 @@ npm run dev
 
 - Frontend URL: `http://localhost:5173`
 
+### 3. Separate Production Deployment (CORS & API URL)
+
+When deploying frontend and backend on separate domains:
+
+1. **Backend environment variables:** Set `ALLOWED_ORIGINS` to include your deployed frontend origin (no trailing slash), e.g.:
+   ```env
+   ALLOWED_ORIGINS=https://your-frontend.vercel.app,http://localhost:5173
+   ```
+   (Optionally set `ALLOWED_ORIGIN_REGEX=https://.*\.vercel\.app` for preview deployments.)
+2. **Frontend environment variables:** Set `VITE_API_URL` to your deployed backend base URL (no trailing slash), e.g.:
+   ```env
+   VITE_API_URL=https://your-backend.onrender.com
+   ```
+   Rebuild/redeploy the frontend after updating `VITE_API_URL` because Vite embeds `VITE_*` variables at build time.
+
 ---
 
 ## Default Seeded Data

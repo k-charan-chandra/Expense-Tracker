@@ -1,13 +1,14 @@
 import os
 import uuid
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Optional
 
 import bcrypt
 from dotenv import load_dotenv
 from jose import JWTError, jwt
 
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-change-this-secret-key-in-env")
 ALGORITHM = os.getenv("ALGORITHM", "HS256")
